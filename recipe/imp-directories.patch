@@ -26,10 +26,10 @@ index 968e16ba6a..e936763d3c 100644
  
 -/** Get the directory where IMP is installed, by reading the
 -    Windows registry key (set by the IMP binary installer).
--    \return true iff the registry key was found.
+-    \return true iff the registry key was found
 +/** Get the directory where IMP is installed; assume it is relative
 +    to the path of this DLL (should be the case for any sane Anaconda install).
-+    \return true in all cases (errors cause a hard exit).
++    \return true in all cases (errors cause a hard exit)
   */
  bool get_install_location(std::string &dir) {
 -  // Only probe the registry once, then cache the value

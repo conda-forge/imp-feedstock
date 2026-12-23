@@ -6,8 +6,8 @@ export CGAL_DIR=${PREFIX}/lib/cmake/CGAL
 # Make sure the default encoding for files opened by Python 3 is UTF8
 export LANG=en_US.UTF-8
 
-# Don't build the scratch or cnmultifit modules
-DISABLED=scratch:cnmultifit
+# Don't build the scratch module
+DISABLED=scratch
 
 # Avoid running out of memory on by splitting up IMP.cgal and IMP.spb
 PERCPPCOMP="-DIMP_PER_CPP_COMPILATION=cgal:spb"

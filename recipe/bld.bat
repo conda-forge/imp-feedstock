@@ -29,15 +29,11 @@ cd build
 :: Help CMake to find CGAL
 set CGAL_DIR=%PREFIX%\Library\lib\cmake\CGAL
 
-:: Help CMake to find OpenCV
-python "%RECIPE_DIR%\find_opencv_libs.py" "%PREFIX%"
-if errorlevel 1 exit 1
-
 :: Avoid running out of memory (particularly on 32-bit) by splitting up IMP.cgal
 set PERCPPCOMP="-DIMP_PER_CPP_COMPILATION=cgal"
 
-:: Don't build the scratch or cnmultifit modules
-set DISABLED="scratch:cnmultifit"
+:: Don't build the scratch module
+set DISABLED="scratch"
 
 :: We use the conda boost package, which includes
 :: zlib support, but defining BOOST_ALL_DYN_LINK (below) makes boost try to

@@ -30,10 +30,12 @@ libboost_devel:
 - '1.90'
 libcblas:
 - 3.9.* *netlib
-libopencv:
-- 5.1.0
+libjpeg_turbo:
+- '3'
 libprotobuf:
 - 7.35.1
+libtiff:
+- '4.7'
 mpfr:
 - '4'
 mpich:

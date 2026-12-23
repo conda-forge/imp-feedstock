@@ -1,4 +1,4 @@
-{% set version = "2.25.0" %}
+{% set version = "2.26.0" %}
 
 package:
   name: imp
@@ -7,14 +7,13 @@ package:
 source:
   fn: imp-{{ version }}.tar.gz
   url: https://github.com/salilab/imp/releases/download/{{ version }}/imp-src-{{ version }}.tar.gz
-  sha256: 2f7c1403524e8fa991e8b6cb59fa6c0d5d6c2005c41c20cabb66185f07ba3c5c
+  sha256: ceb55af471dcf2cac348dc49c4d5c422f01ab7048ff5f0011932a6936623d1e2
   patches:
     - imp-directories.patch  # [win]
     - imp-abseil-windows.patch  # [win]
-    - imp-swig45.patch
 
 build:
-  number: 3
+  number: 0
   detect_binary_files_with_prefix: True  # [not win]
 
 requirements:
@@ -36,15 +35,15 @@ requirements:
   host:
     - python
     - numpy
-    - rmf >=1.7
+    - rmf >=1.8
     - ihm
     - libboost-devel
     - hdf5
     # We need both the libprotobuf library and the Python wrappers
     - libprotobuf
     - protobuf
-    # We only need the library; we don't use the OpenCV Python wrappers
-    - libopencv
+    - libtiff
+    - libjpeg-turbo
     - eigen
     - cereal
     - fftw
@@ -91,6 +90,7 @@ test:
     - spb_test_score --help
     - imp_sampcon --help
     - multifit --help
+    - cnmultifit --help
 
 about:
   home: https://integrativemodeling.org
